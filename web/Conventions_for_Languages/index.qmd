@@ -15,9 +15,9 @@ The following update was made during the [R Project Sprint
 - If you encounter ambiguous or difficult strings to translate that aren't captured in the language specific glossary 
 and guidelines, refer to the `#translation` Zulip channel to discuss it with other translators
 
-- Some languages, like spanish, have specific channels to discuss translation. Refer to your specific channel to discuss 
-issues related to your language: **if you need a Zulip channel set up for a language, ask in the** 
-**`#translation` channel**
+- Some languages, like Spanish, have specific channels to discuss translation (e.g. `#team-spanish`). 
+Refer to your specific channel to discuss issues related to your language.
+**If you need a Zulip channel for a language, request it in the `#channel-requests` channel** (see [how to request new channels](https://contributor.r-project.org/zulip#new-channels)).
 
 ### Rules
 
