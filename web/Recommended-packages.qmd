@@ -5,7 +5,7 @@ title: "Recommended packages"
 This page describes how the translations of the [recommended packages](https://translate.rx.studio/projects/the-r-project-recommended-packages/#components) contributed on Weblate are sent upstream.
 
 Unlike base R, these translations are not part of the [quarterly patch for R Core](Weblate-server.qmd#quarterly-patch-for-r-core).
-Each package has its own maintainer and repository, so the contributions need to be sent to each one separately, as a pull request or as a patch.
+Each package has its own maintainer and repository, so the contributions need to be sent to each one separately, as a pull request or as a patch (by email).
 This process needs admin access to Weblate and, for some steps, SSH access to the Weblate server.
 
 ## Tracking
@@ -61,7 +61,7 @@ sudo tar -zcvf /root/NAME-OF-THE-COMPONENT-repo-$(date '+%Y-%m-%d').tar.gz \
 Then check that the backup file is listed, with today's date:
 
 ```sh
-sudo ls -lh /root/
+sudo ls -lht /root/
 ```
 
 ## Getting and sending the translations
