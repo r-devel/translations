@@ -16,6 +16,8 @@
 # Parameters: change before running ------------------------------------------
 
 project <- "r-project" # or "the-r-project-recommended-packages"
+# a single component (e.g. "nlme-r-files"), or NULL for the whole project
+component <- NULL
 start_date <- "2026-09-03" # e.g. the date of the last patch
 end_date <- as.character(Sys.Date()) # or the day that the components were locked
 
@@ -24,6 +26,10 @@ end_date <- as.character(Sys.Date()) # or the day that the components were locke
 # (set to FALSE for a public list, e.g. a GitHub issue)
 include_email <- TRUE
 
+# Optional: path to the clone where you applied the patch with `git apply`
+# (e.g. "~/Documents/r-svn"), to print the git commands with one commit per
+# language. NULL to skip.
+repo_path <- NULL
 
 # Checking if the Weblate Token is set:
 if (Sys.getenv("WEBLATE_TOKEN") == "") {
@@ -34,14 +40,21 @@ if (Sys.getenv("WEBLATE_TOKEN") == "") {
 
 # Get the credits from the Weblate API -----------------------------------------
 
-fetch_credits_raw <- function(project, start_date, end_date) {
-  # API endpoint for this project, e.g.
+fetch_credits_raw <- function(project, component, start_date, end_date) {
+  # API endpoint for this project or component, e.g.
   # https://translate.rx.studio/api/projects/r-project/credits/
-  complete_url <- paste0(
-    "https://translate.rx.studio/api/projects/",
-    project,
-    "/credits/"
-  )
+  # https://translate.rx.studio/api/components/the-r-project-recommended-packages/nlme-r-files/credits/
+  complete_url <- if (is.null(component)) {
+    paste0("https://translate.rx.studio/api/projects/", project, "/credits/")
+  } else {
+    paste0(
+      "https://translate.rx.studio/api/components/",
+      project,
+      "/",
+      component,
+      "/credits/"
+    )
+  }
 
   resp <- httr::GET(
     complete_url,
@@ -111,11 +124,14 @@ format_credits_markdown <- function(credits_raw, include_email = TRUE) {
 
 # Run --------------------------------------------------------------------------
 
-credits_raw <- fetch_credits_raw(project, start_date, end_date)
+credits_raw <- fetch_credits_raw(project, component, start_date, end_date)
+
+# e.g. "r-project" or "the-r-project-recommended-packages/nlme-r-files"
+project_label <- if (is.null(component)) project else paste0(project, "/", component)
 
 credits_markdown <- paste0(
   "Translators in `",
-  project,
+  project_label,
   "`, from ",
   start_date,
   " to ",
@@ -131,7 +147,7 @@ content_markdown
 
 name_file <- paste0(
   "contributors-weblate_",
-  project,
+  sub("/", "_", project_label),
   "_",
   start_date,
   "_",
